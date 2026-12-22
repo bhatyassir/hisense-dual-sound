@@ -8,6 +8,15 @@ Dual Sound enables a Hisense TV's built-in speakers alongside a soundbar connect
 
 The workaround was tested on the Hisense 43A6H running Android TV 11, firmware `01.00.05.04`, with a ZEB-JUKE soundbar over HDMI ARC. The TV's firmware must support the same audio controls. Other Hisense models, firmware versions, and eARC-only configurations are unverified. The app requires Android TV 11 or newer.
 
+## Limitations and unverified behavior
+
+* **Cold boot and standby wake:** A full TV reboot and standby sleep/wake cycle were not tested on hardware. Automatic startup after a cold boot or wake from standby is currently unverified.
+* **Public release APK on hardware:** Hardware testing was completed on the locally signed v2.0 build. The public v2.0.1 release APK has been build-, checksum-, and signature-verified, but has not yet been tested directly on the TV.
+* **Limited hardware verification:** Confirmed only on a Hisense 43A6H (Android TV 11, firmware `01.00.05.04`) with a ZEB-JUKE soundbar over HDMI ARC. Other Hisense models, firmware versions, other TV brands, and eARC-only setups are unverified.
+* **Firmware-dependent workaround:** The app relies on a vendor-specific audio parameter (`speaker_mute=false`). TVs or firmware updates that ignore or restrict this call will continue outputting to the soundbar only.
+* **Volume and audio sync:** Depending on your TV and soundbar, HDMI-CEC may only control the soundbar's volume while leaving the TV's internal speaker volume fixed, and playing both outputs together can introduce slight echo or lip-sync delay (especially with non-PCM/passthrough audio).
+* **Force stop:** Force-stopping the app in TV settings stops the foreground service and prevents automatic startup until you open the app again.
+
 ## Install and use
 
 1. Download `DualSound.apk` from Releases. Verify it against `SHA256SUMS.txt` using `Get-FileHash -Algorithm SHA256 .\DualSound.apk` on Windows or `shasum -a 256 DualSound.apk` on macOS or Linux.
