@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="remote_service_description">Lets your chosen TV remote button open or close the Dual Sound overlay over any app. Does not read screen content.</string>
+</resources>
