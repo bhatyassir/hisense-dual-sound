@@ -18,6 +18,14 @@ Tested on the Hisense 43A6H running Android TV 11, firmware `01.00.05.04`, with 
 
 > **Note on surround sound:** Dual Sound sends the same 2-channel stereo signal to both the TV speakers and the soundbar simultaneously. It does not turn the TV speakers into discrete 3.1/5.1 channels. Over HDMI ARC, a soundbar with Dolby Digital (`AC-3`) support can still play 5.1 when the video player enables audio passthrough.
 
+## Limitations and unverified behavior
+
+* **Cold boot and standby wake:** A full TV reboot and standby sleep/wake cycle were not tested on hardware for `v3.0.0`. Automatic startup after a cold boot or wake from standby is currently unverified.
+* **Limited hardware verification:** `v3.0.0` was built, signed, and verified directly on a Hisense 43A6H (Android TV 11, firmware `01.00.05.04`) with a ZEB-JUKE soundbar over HDMI ARC. Other Hisense models, firmware versions, other TV brands, and eARC-only setups are unverified.
+* **Firmware-dependent workaround:** The app relies on vendor-specific audio parameters (`speaker_mute` and `spk_volume`). TVs or firmware updates that ignore or restrict these calls may play through the soundbar only or fail to sync TV speaker volume.
+* **Audio echo / lip-sync delay:** Because HDMI ARC soundbars add extra processing delay compared to built-in TV speakers, playing both together can cause slight echo/overlap (this TV firmware did not accept speaker-delay parameters during testing). Switching **Digital Audio Out** to **PCM**, turning off soundbar DSP modes, or lowering the TV speaker offset can help.
+* **Force stop:** Force-stopping the app in TV settings stops the foreground service and prevents automatic startup until you open the app again.
+
 ## Install and use
 
 1. Download `DualSound.apk` from Releases. Verify it against `SHA256SUMS.txt` using `Get-FileHash -Algorithm SHA256 .\DualSound.apk` on Windows or `shasum -a 256 DualSound.apk` on macOS or Linux.
